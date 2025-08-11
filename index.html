@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Markdown Previewer</title>
+  <!-- React y Babel -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #f3f4f6;
+      font-family: system-ui, sans-serif;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    textarea {
+      flex: 1;
+      resize: none;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 14px;
+      font-family: monospace;
+      background: #f9fafb;
+    }
+    #preview {
+      flex: 1;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 10px;
+      overflow-y: auto;
+      background: white;
+    }
+    label {
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function MarkdownPreviewer() {
+      const defaultMarkdown = `# Encabezado H1
+
+## Subencabezado H2
+Este es un enlace: [FreeCodeCamp](https://www.freecodecamp.org)
+
+Texto en **negrita** y texto en *cursiva*.
+
+> Esta es una cita en bloque.
+\`codigo en linea\` dentro del texto.
+
+Bloque de código:
+\`\`\`javascript
+function saludo() {
+  return "Hola desde el bloque de código";
+}
+\`\`\`
+
+- Elemento de lista 1
+- Elemento de lista 2
+
+![Imagen ejemplo](https://via.placeholder.com/150)
+
+Fin del texto de ejemplo.`;
+
+      const [text, setText] = React.useState(defaultMarkdown);
+
+      return (
+        <div className="container">
+          <h1 style={{ textAlign: 'center' }}>Markdown Previewer</h1>
+          <div className="grid">
+            <div className="card">
+              <label htmlFor="editor">Editor (Markdown)</label>
+              <textarea
+                id="editor"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+              />
+            </div>
+            <div className="card">
+              <label>Preview</label>
+              <div
+                id="preview"
+                dangerouslySetInnerHTML={{
+                  __html: marked.parse(text, { gfm: true, breaks: true })
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<MarkdownPreviewer />, document.getElementById('root'));
+  </script>
+</body>
+</html>
